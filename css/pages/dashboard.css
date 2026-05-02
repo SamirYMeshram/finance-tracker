@@ -1,0 +1,1 @@
+.hero-grid{grid-template-columns:1.3fr .7fr}.dashboard-sync{min-height:100%}.recent-and-budget{grid-template-columns:1fr 1fr}.insight-strip{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:980px){.hero-grid,.recent-and-budget,.insight-strip{grid-template-columns:1fr}}

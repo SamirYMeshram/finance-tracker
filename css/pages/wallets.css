@@ -1,0 +1,1 @@
+.wallet-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.wallet-card{position:relative;overflow:hidden}.wallet-card::before{content:"";position:absolute;right:-60px;top:-80px;width:180px;height:180px;border-radius:999px;background:rgba(255,255,255,.08);filter:blur(6px)}

@@ -1,0 +1,1 @@
+.profile-layout{grid-template-columns:360px 1fr}.profile-photo{width:168px;height:168px;border-radius:42px;margin:auto;background:rgba(255,255,255,.08);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-size:2rem}@media(max-width:900px){.profile-layout{grid-template-columns:1fr}}

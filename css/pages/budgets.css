@@ -1,0 +1,1 @@
+.budget-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.budget-card .progress{margin:14px 0 8px}.budget-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.88rem}

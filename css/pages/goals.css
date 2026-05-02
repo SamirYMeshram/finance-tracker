@@ -1,0 +1,1 @@
+.goal-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.goal-card{min-height:230px}.goal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}

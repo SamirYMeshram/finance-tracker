@@ -1,0 +1,1 @@
+.bill-grid{grid-template-columns:1fr 1fr}.due-banner{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}@media(max-width:880px){.bill-grid,.due-banner{grid-template-columns:1fr}}

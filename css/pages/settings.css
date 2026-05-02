@@ -1,0 +1,1 @@
+.settings-layout{grid-template-columns:1fr 1fr}.setting-stack{display:grid;gap:10px}@media(max-width:980px){.settings-layout{grid-template-columns:1fr}}

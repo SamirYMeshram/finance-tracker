@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070d">
+  <title>Bills | LiquidLedger</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/app.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/shared/reset.css">
+  <link rel="stylesheet" href="css/shared/universe.css">
+  <link rel="stylesheet" href="css/shared/shell.css">
+  <link rel="stylesheet" href="css/shared/components.css">
+  <link rel="stylesheet" href="css/shared/responsive.css">
+  <link rel="stylesheet" href="css/pages/bills.css">
+</head>
+<body data-page="bills">
+  <div class="universe" aria-hidden="true">
+    <canvas id="starCanvas"></canvas>
+    <div class="cosmic-grid"></div>
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="orb orb-three"></div>
+  </div>
+  <div class="privacy-curtain" id="privacyCurtain"></div>
+  <div class="app-shell">
+    <aside class="sidebar glass-panel">
+      <a class="brand" href="index.html" aria-label="LiquidLedger home">
+        <span class="brand-mark">LL</span>
+        <span><strong>LiquidLedger</strong><small>offline finance OS</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Primary navigation"><a class="nav-link" href="index.html" data-page="dashboard"><span class="nav-dot"></span><span>Dashboard</span></a>
+<a class="nav-link" href="transactions.html" data-page="transactions"><span class="nav-dot"></span><span>Transactions</span></a>
+<a class="nav-link" href="wallets.html" data-page="wallets"><span class="nav-dot"></span><span>Wallets</span></a>
+<a class="nav-link" href="budgets.html" data-page="budgets"><span class="nav-dot"></span><span>Budgets</span></a>
+<a class="nav-link" href="goals.html" data-page="goals"><span class="nav-dot"></span><span>Goals</span></a>
+<a class="nav-link" href="bills.html" data-page="bills"><span class="nav-dot"></span><span>Bills</span></a>
+<a class="nav-link" href="subscriptions.html" data-page="subscriptions"><span class="nav-dot"></span><span>Subscriptions</span></a>
+<a class="nav-link" href="analytics.html" data-page="analytics"><span class="nav-dot"></span><span>Analytics</span></a>
+<a class="nav-link" href="reports.html" data-page="reports"><span class="nav-dot"></span><span>Reports</span></a>
+<a class="nav-link" href="backup-sync.html" data-page="backup"><span class="nav-dot"></span><span>Backup & Sync</span></a>
+<a class="nav-link" href="profile.html" data-page="profile"><span class="nav-dot"></span><span>Profile</span></a>
+<a class="nav-link" href="settings.html" data-page="settings"><span class="nav-dot"></span><span>Settings</span></a></nav>
+      <div class="sidebar-footer glass-inset">
+        <p class="eyebrow">Storage mode</p>
+        <strong>No database</strong>
+        <span>Local JSON + optional Drive backup</span>
+      </div>
+    </aside>
+    <main class="page-wrap">
+      <header class="topbar glass-panel">
+        <button class="icon-button mobile-menu" data-action="toggle-sidebar" aria-label="Open navigation">☰</button>
+        <div class="page-title">
+          <p class="eyebrow">Bills radar</p>
+          <h1>Bills</h1>
+          <span>See upcoming dues, reminders, paid states, and repeat schedules.</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="soft-button" data-action="command">Search</button>
+          <button class="icon-button" data-action="hide-balance" title="Hide or reveal balances">◐</button>
+          <button class="soft-button" data-action="quick-sync">Sync now</button>
+        </div>
+      </header>
+      <section class="page-content bills-page" id="pageRoot">
+<div class="grid bill-grid"><div class="card glass-panel due-banner" id="billRadar"></div><div class="card glass-panel"><div class="section-title"><div><h2>Bill controls</h2><p>Add reminders and mark dues as paid.</p></div><button class="primary-button" id="addBill">Add bill</button></div><div class="badge-grid" id="billFilters"></div></div></div><div class="card glass-panel"><div class="section-title"><div><h2>Upcoming and paid bills</h2><p>Sorted by due date.</p></div></div><div class="list" id="billList"></div></div>
+</section>
+    </main>
+  </div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <div id="modalRoot" class="modal-root" hidden></div>
+  <div id="commandPalette" class="command-palette" hidden>
+    <div class="command-card glass-panel">
+      <input id="commandInput" placeholder="Search pages, actions, transactions..." autocomplete="off">
+      <div id="commandResults" class="command-results"></div>
+    </div>
+  </div>
+
+<script defer src="js/core/constants.js"></script>
+<script defer src="js/core/helpers.js"></script>
+<script defer src="js/core/formatter.js"></script>
+<script defer src="js/core/seed-data.js"></script>
+<script defer src="js/core/storage-manager.js"></script>
+<script defer src="js/core/repositories.js"></script>
+<script defer src="js/core/analytics-engine.js"></script>
+<script defer src="js/core/crypto-manager.js"></script>
+<script defer src="js/core/backup-manager.js"></script>
+<script defer src="js/core/drive-auth-manager.js"></script>
+<script defer src="js/core/drive-backup-manager.js"></script>
+<script defer src="js/core/drive-sync-service.js"></script>
+<script defer src="js/core/shell.js"></script>
+
+  <script defer src="js/pages/bills.js"></script>
+</body>
+</html>

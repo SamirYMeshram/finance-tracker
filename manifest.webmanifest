@@ -1,0 +1,15 @@
+{
+  "name": "LiquidLedger Pro",
+  "short_name": "LiquidLedger",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#05070d",
+  "theme_color": "#05070d",
+  "icons": [
+    {
+      "src": "assets/icons/app.svg",
+      "sizes": "128x128",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+(function(){
+  window.LL = window.LL || {};
+  const H = {};
+  H.id = function(prefix){ return (prefix || 'id') + '_' + (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)); };
+  H.now = function(){ return Date.now(); };
+  H.safeJson = function(value, fallback){ try { return JSON.parse(value); } catch(e){ return fallback; } };
+  H.clone = function(value){ return JSON.parse(JSON.stringify(value)); };
+  H.qs = function(sel, root){ return (root || document).querySelector(sel); };
+  H.qsa = function(sel, root){ return Array.from((root || document).querySelectorAll(sel)); };
+  H.escape = function(value){ return String(value ?? '').replace(/[&<>'"]/g, function(ch){ return ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#039;','"':'&quot;'})[ch]; }); };
+  H.readFileAsDataUrl = function(file){ return new Promise((resolve,reject)=>{ const r=new FileReader(); r.onload=()=>resolve(r.result); r.onerror=reject; r.readAsDataURL(file); }); };
+  H.readFileAsArrayBuffer = function(file){ return new Promise((resolve,reject)=>{ const r=new FileReader(); r.onload=()=>resolve(r.result); r.onerror=reject; r.readAsArrayBuffer(file); }); };
+  H.downloadBlob = function(blob, filename){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 600); };
+  H.toCsv = function(rows){ if(!rows.length) return ''; const keys=Object.keys(rows[0]); const esc=v=>'"'+String(v ?? '').replace(/"/g,'""')+'"'; return [keys.join(','), ...rows.map(r=>keys.map(k=>esc(r[k])).join(','))].join('\n'); };
+  H.daysBetween = function(a,b){ return Math.floor((b-a)/(24*60*60*1000)); };
+  H.startOfMonth = function(date){ const d=new Date(date); return new Date(d.getFullYear(), d.getMonth(), 1).getTime(); };
+  H.endOfMonth = function(date){ const d=new Date(date); return new Date(d.getFullYear(), d.getMonth()+1, 0, 23, 59, 59, 999).getTime(); };
+  H.addMonths = function(date, n){ const d=new Date(date); d.setMonth(d.getMonth()+n); return d.getTime(); };
+  H.monthKey = function(ts){ const d=new Date(ts); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); };
+  H.percent = function(value,total){ return total <= 0 ? 0 : Math.min(999, Math.round((value/total)*100)); };
+  H.byDateDesc = function(a,b){ return (b.dateTime || b.createdAt || 0) - (a.dateTime || a.createdAt || 0); };
+  H.capitalize = function(v){ return String(v||'').toLowerCase().replace(/_/g,' ').replace(/\b\w/g, c=>c.toUpperCase()); };
+  H.formData = function(form){ const out={}; new FormData(form).forEach((v,k)=>{ out[k]=v; }); return out; };
+  H.confirmDanger = function(text){ return window.confirm(text || 'Are you sure?'); };
+  LL.H = H;
+})();

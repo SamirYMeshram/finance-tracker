@@ -1,0 +1,1 @@
+.sync-hero{grid-template-columns:1fr 1fr}.backup-actions{display:flex;gap:8px;flex-wrap:wrap}.backup-status-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.drive-mode{display:grid;gap:10px}@media(max-width:980px){.sync-hero,.backup-status-grid{grid-template-columns:1fr}}
